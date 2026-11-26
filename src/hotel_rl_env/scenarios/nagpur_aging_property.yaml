@@ -1,0 +1,33 @@
+name: nagpur_aging_property
+description: >-
+  An 80-room aging independent hotel in Nagpur (tier 2) with deferred maintenance in a tight labour
+  market; a new branded hotel opening in town hires staff away mid-season.
+horizon_days: 45
+start_weekday: 0
+start_date: 2027-01-04
+rooms: {standard: 60, premium: 20}
+premium_differential: 1250
+comp_base: 4000  # tier-2 midscale-economy
+base_shoppers: {leisure: 30, corporate: 23}
+season:
+  - [0, 44, 1.0]
+leisure_los_mean: 2.8
+start_headcount: {housekeeping: 10, front_desk: 10, maintenance: 2}  # front desk staffed over need; the surplus on fixed-term contracts
+start_pm_age: [30, 200]
+start_condition: [0.60, 0.82]
+start_major_repairs: 3
+start_marketing: 3000
+quit_shocks:
+  - [20, housekeeping, 2.5]
+  - [20, maintenance, 2.5]
+fixed_cost_per_day: 101500  # C: GOP band
+group_rate_per_week: 1.0  # the January-February wedding season
+group_kinds: [wedding party, corporate training batch]
+ancillary_per_room_night: 1200
+ancillary_margin: 0.30
+reference_score: 4.052  # C: q0 bias test
+public_rating: 4.0
+params:
+  mkt_scale_frac: 0.008  # C: marketing optimum test (0.009 before the forecast fix)
+  salary_monthly: {housekeeping: 18000, front_desk: 20000, maintenance: 23000}
+  variable_cost: 450

@@ -1,0 +1,45 @@
+[project]
+name = "hotel-rl-env"
+version = "0.1.0"
+description = "A deterministic hotel general-manager simulation for evaluating and training LLM agents"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "anthropic>=2.8.0",
+    "numpy>=2.5.4",
+    "openai>=3.49.0",
+    "pydantic>=2.14.3",
+    "pyyaml>=6.0.3",
+]
+
+[project.scripts]
+hotel-rl-env = "hotel_rl_env:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.4",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF100"]
+
+[tool.pyright]
+typeCheckingMode = "standard"
+include = ["src", "tests", "scripts"]
+extraPaths = ["scripts"]  # tests import calibrate, golden and benchmark_report from scripts/
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]  # the season suites import scripts/calibrate.py
+markers = ["season: full-season calibration and anti-goal suites (slow)"]

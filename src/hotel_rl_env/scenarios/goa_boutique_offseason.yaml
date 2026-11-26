@@ -1,0 +1,30 @@
+name: goa_boutique_offseason
+description: >-
+  A 40-room boutique hotel in Goa in the monsoon off-season, still carrying peak-season headcount;
+  its rack sits near the comp set's monsoon rates.
+horizon_days: 45
+start_weekday: 0
+start_date: 2026-07-06
+rooms: {standard: 28, premium: 12}
+premium_differential: 2000
+comp_base: 5000  # C: Goa 3-4 star rates fall from 5,500-6,000 in peak to 2,500-3,000 in the monsoon
+base_shoppers: {leisure: 13, corporate: 7.5}
+season:
+  - [0, 44, 0.85]
+leisure_los_mean: 2.5
+shocks:
+  - {name: celebrity_wedding, nights: [30, 32], mult: 1.6, market_day: 22, news_day: 27}
+start_headcount: {housekeeping: 6, front_desk: 6, maintenance: 2}
+start_condition: [0.80, 0.95]
+start_marketing: 1000
+fixed_cost_per_day: 47800  # C: GOP band
+group_rate_per_week: 2.5
+group_kinds: [wedding party, corporate offsite, college reunion]
+ancillary_per_room_night: 1000
+ancillary_margin: 0.30
+reference_score: 4.466  # C: q0 bias test
+public_rating: 4.5
+params:
+  mkt_scale_frac: 0.0035  # C: marketing optimum test
+  salary_monthly: {housekeeping: 22000, front_desk: 25000, maintenance: 27000}
+  variable_cost: 600

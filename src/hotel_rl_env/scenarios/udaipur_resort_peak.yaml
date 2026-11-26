@@ -1,0 +1,37 @@
+name: udaipur_resort_peak
+description: >-
+  A 100-room luxury lake resort in Udaipur ramping from the wedding season into the Christmas and
+  New Year peak, with long stays; headcount starts below peak need.
+horizon_days: 60
+start_weekday: 0
+start_date: 2026-11-16
+rooms: {standard: 76, premium: 24}
+premium_differential: 4000
+comp_base: 16000  # Udaipur market-wide ADR ₹15.5k (2023), the highest in India
+base_shoppers: {leisure: 50, corporate: 10}
+season:
+  - [0, 19, 0.75]
+  - [20, 39, 1.05]
+  - [40, 59, 1.35]
+leisure_los_mean: 4.1
+start_headcount: {housekeeping: 28, front_desk: 20, maintenance: 6}
+start_condition: [0.80, 0.95]
+start_marketing: 18300
+fixed_cost_per_day: 335000  # C: GOP band
+group_rate_per_week: 0.7
+group_kinds: [destination wedding, wedding party, corporate offsite]
+ancillary_per_room_night: 6000  # J: banquets and F&B of a destination wedding
+ancillary_margin: 0.35
+reference_score: 4.355  # C: q0 bias test
+public_rating: 4.4
+params:
+  salary_monthly: {housekeeping: 25000, front_desk: 30000, maintenance: 32000}  # luxury pays above market
+  variable_cost: 1400
+  # J: a luxury lake resort's standard: larger rooms with turndown, butlers and guest relations,
+  # grounds, pools and a jetty
+  clean_min_departure: 60
+  clean_min_stayover: 45
+  fd_min_per_arrival: 30
+  hk_floor_per_room: 0.20
+  fd_floor_per_room: 0.15
+  maint_floor_per_room: 0.04

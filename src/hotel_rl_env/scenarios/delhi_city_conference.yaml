@@ -1,0 +1,35 @@
+name: delhi_city_conference
+description: >-
+  A 120-room upscale business hotel in New Delhi from late October: Diwali week is soft, a trade
+  fair's business days fill the city, and summit delegations arrive at short notice. Normal nights
+  price just under the ₹7,500 GST threshold.
+horizon_days: 45
+start_weekday: 0
+start_date: 2026-10-26
+rooms: {standard: 90, premium: 30}
+premium_differential: 1100  # C: premium share; the premium room sits above the GST threshold
+comp_base: 7000  # Delhi upscale ADR ₹7.7k (2023), the GST threshold binds
+base_shoppers: {leisure: 38, corporate: 80}
+season:
+  - [0, 44, 1.0]
+leisure_los_mean: 2.5
+citywides:
+  - {name: diwali_week, nights: [11, 15], mult: 0.65}  # Diwali is Sun 8 Nov 2026 (night 13)
+  - {name: trade_fair, nights: [19, 23], mult: 1.8}  # the fair's business days, 14-18 Nov
+shocks:
+  - {name: summit_delegations, nights: [32, 34], mult: 1.5, market_day: 26, news_day: 29}
+start_headcount: {housekeeping: 19, front_desk: 11, maintenance: 4}
+start_condition: [0.80, 0.95]
+contracted_groups:
+  - {name: industry_association, nights: {19: 20, 20: 20, 21: 20}, rate: 6300, pickup: 0.9, ancillary: 2500}
+start_marketing: 8500
+fixed_cost_per_day: 278000  # C: GOP band
+group_rate_per_week: 1.0
+group_kinds: [wedding party, corporate offsite, conference delegation]
+ancillary_per_room_night: 2500
+ancillary_margin: 0.30
+reference_score: 4.40
+public_rating: 4.2
+params:
+  mkt_scale_frac: 0.02  # C: marketing optimum test
+  variable_cost: 700
